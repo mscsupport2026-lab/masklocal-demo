@@ -49,6 +49,26 @@
   button.btn.accent { background: var(--accent); color: #fff; border-color: var(--accent); }
   button.btn.danger { color: var(--danger); border-color: #fca5a5; }
   button.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  button.btn-pro-lock { background: #f8fafc; color: #1e3a8a; border: 1.5px dashed #60a5fa; padding: 8px 14px; border-radius: 8px; font-size: 0.85rem; font-weight: 700; cursor: pointer; }
+  button.btn-pro-lock:hover, button.btn-pro-lock:focus-visible { background: #eff6ff; border-color: #1d4ed8; color: #1d4ed8; }
+  .post-run-pro-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px; margin: 10px 0 12px; padding: 11px 14px; border-radius: 10px; background: linear-gradient(135deg, #eff6ff 0%, #ecfdf5 100%); border: 1.5px solid #3b82f6; color: #0f172a; font-size: 0.84rem; }
+  .post-run-pro-bar[hidden] { display: none !important; }
+  .post-run-pro-bar .pr-msg { flex: 1 1 320px; line-height: 1.5; }
+  .post-run-pro-bar .pr-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .post-run-pro-bar a.pr-cta { display: inline-block; background: #1d4ed8; color: #fff; text-decoration: none; padding: 7px 13px; border-radius: 7px; font-weight: 700; font-size: 0.82rem; }
+  .post-run-pro-bar a.pr-cta:hover { background: #1e40af; }
+  .post-run-pro-bar button.pr-dismiss { background: transparent; border: 1px solid #cbd5e1; color: #475569; padding: 5px 9px; font-size: 0.78rem; border-radius: 6px; cursor: pointer; }
+  dialog.pro-dialog { max-width: min(560px, calc(100vw - 28px)); width: 100%; padding: 0; border: 1.5px solid #93c5fd; border-radius: 14px; box-shadow: 0 22px 50px rgba(15, 23, 42, 0.28); background: #fff; color: #0f172a; }
+  dialog.pro-dialog:modal { overscroll-behavior: contain; }
+  dialog.pro-dialog::backdrop { background: rgba(15, 23, 42, 0.56); backdrop-filter: blur(2px); overflow: hidden; overscroll-behavior: contain; }
+  .pro-dialog-head { background: linear-gradient(135deg, #0b1326 0%, #172a52 100%); color: #fff; padding: 15px 20px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .pro-dialog-head h1 { margin: 0; font-size: 1.02rem; line-height: 1.35; }
+  .pro-dialog-body { padding: 16px 20px; font-size: 0.86rem; line-height: 1.6; }
+  .pro-dialog-stat { background: #ecfdf5; border: 1px solid #6ee7b7; color: #065f46; border-radius: 8px; padding: 9px 12px; margin: 0 0 10px; font-size: 0.83rem; font-weight: 700; }
+  .pro-dialog-sample { background: #0f172a; color: #e2e8f0; border-radius: 8px; padding: 10px 12px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.75rem; overflow-x: auto; white-space: pre; margin: 10px 0 12px; }
+  .pro-dialog-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 20px 16px; border-top: 1px solid #e2e8f0; background: #f8fafc; }
+  .pro-dialog-actions a.dlg-cta { display: inline-block; background: #1d4ed8; color: #fff; text-decoration: none; padding: 9px 16px; border-radius: 8px; font-weight: 800; font-size: 0.85rem; }
+  .pro-dialog-actions a.dlg-cta:hover { background: #1e40af; }
   label.file-btn { display: inline-flex; align-items: center; gap: 6px; border: 1.5px dashed var(--brand); color: var(--brand); background: #eff6ff; padding: 7px 13px; border-radius: 8px; font-size: 0.85rem; font-weight: 700; cursor: pointer; }
   label.file-btn input { display: none; }
   label.chk { display: inline-flex; align-items: center; gap: 6px; font-size: 0.84rem; color: var(--muted); font-weight: 600; cursor: pointer; }
@@ -85,7 +105,7 @@
   @media print {
     html, body { background: #fff !important; color: #000 !important; font-size: 9.2pt !important; margin: 0 !important; padding: 0 !important; }
     .wrap { max-width: 100% !important; padding: 0 !important; }
-    .no-print, .tablist, .upsell-box, header.hero, button, label.file-btn { display: none !important; }
+    .no-print, .tablist, .upsell-box, .post-run-pro-bar, dialog.pro-dialog, .btn-pro-lock, header.hero, button, label.file-btn { display: none !important; }
     [role="tabpanel"] { display: none !important; }
     #panel-spec { display: block !important; }
     .panel-inner { border: none !important; padding: 0 !important; break-inside: auto !important; }
@@ -97,7 +117,7 @@
 </style>
 </head>
 <body>
-<div class="demo-bar no-print" style="background:#0f172a;color:#f8fafc;padding:9px 16px;font-size:13px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;border-bottom:2px solid #38bdf8;"><span>🔒 <strong>MaskLocal Free Live Demo</strong> (0 Bytes Uploaded · No Signup)</span><a href="https://mscassist.gumroad.com/l/masklocal" target="_blank" rel="noopener noreferrer" style="background:#34d399;color:#052e16;font-weight:800;padding:5px 12px;border-radius:6px;text-decoration:none;">Get Pro ($29 Early-Bird) / Team Packs on Gumroad →</a><a href="https://mscsupport2026-lab.github.io/" target="_blank" rel="noopener noreferrer" style="color:#93c5fd;text-decoration:none;font-weight:700;">All 16 Offline Tools →</a></div>
+<div class="demo-bar no-print" style="background:#0f172a;color:#f8fafc;padding:9px 16px;font-size:13px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;border-bottom:2px solid #38bdf8;"><span>🔒 <strong>MaskLocal Free Live Demo v1.3</strong> (0 Bytes Uploaded · No Signup)</span><a href="https://mscassist.gumroad.com/l/masklocal" target="_blank" rel="noopener noreferrer" style="background:#34d399;color:#052e16;font-weight:800;padding:5px 12px;border-radius:6px;text-decoration:none;">Get Pro ($29 Early-Bird) / Team Packs on Gumroad →</a><a href="https://mscsupport2026-lab.github.io/?lang=en" target="_blank" rel="noopener noreferrer" style="color:#93c5fd;text-decoration:none;font-weight:700;">All Offline Tools Hub (16 Tools) →</a></div>
 <div class="wrap">
   <header class="hero">
     <div class="hero-top">
@@ -109,6 +129,14 @@
   </header>
 
   <div class="upsell-box no-print"><strong>Need Unlimited Multi-Page PDF Burning, Encrypted Mapping &amp; IT Audit Logs?</strong> — MaskLocal Pro ($29 Early-Bird, reg. $49 one-time · $0/mo) and 5-Seat ($149) / Unlimited ($279) Team Packs include the printable IT Security Approval Sheet.</div>
+  <div id="postRunProBar" class="post-run-pro-bar no-print" role="status" aria-live="polite" hidden>
+    <div id="postRunProMsg" class="pr-msg"></div>
+    <div class="pr-actions">
+      <button id="btnPostRunPreview" type="button" class="btn-pro-lock" data-pro-feature="overview">🔒 Preview Pro Features</button>
+      <a class="pr-cta" href="https://mscassist.gumroad.com/l/masklocal" target="_blank" rel="noopener noreferrer">Get Pro ($29) / Team Packs →</a>
+      <button id="btnDismissProBar" type="button" class="pr-dismiss" aria-label="Dismiss notice">×</button>
+    </div>
+  </div>
 
   <div class="tablist" role="tablist" aria-label="MaskLocal Workspace Modes">
     <button type="button" role="tab" id="tab-text" data-panel="panel-text" aria-selected="true" tabindex="0">1. AI PII Mask & Restore</button><button type="button" role="tab" id="tab-pdf" data-panel="panel-pdf" aria-selected="false" tabindex="-1">2. PDF Physical Redact</button><button type="button" role="tab" id="tab-img" data-panel="panel-img" aria-selected="false" tabindex="-1">3. Screenshot Mask</button><button type="button" role="tab" id="tab-audit" data-panel="panel-audit" aria-selected="false" tabindex="-1">4. Leak Scan & Audit CSV</button><button type="button" role="tab" id="tab-spec" data-panel="panel-spec" aria-selected="false" tabindex="-1">5. IT Security Spec (A4)</button>
@@ -159,7 +187,7 @@
       <div class="toolbar">
         <button id="btnRunRestore" type="button" class="btn primary">Restore Real Values ←</button>
         <input id="mapPassphrase" type="password" placeholder="AES-256-GCM passphrase (optional)" style="max-width:290px;">
-        <button id="btnExportMap" type="button" class="btn" disabled>Export Encrypted Map (Pro)</button>
+        <button id="btnExportMap" type="button" class="btn-pro-lock" data-pro-feature="encMap">🔒 Export Encrypted Map (Pro)</button>
         <label class="file-btn">Import Saved Map (JSON)<input id="importMapFile" type="file" accept=".json"></label>
       </div>
       <div id="restoreStatus" class="status-box" hidden></div>
@@ -227,7 +255,7 @@
       <p class="muted" style="margin:0 0 10px;">The Audit Log records only timestamp, mode, redacted categories, and counts — zero raw PII or document text is ever written.</p>
       <div class="toolbar">
         <button id="btnRunRescan" type="button" class="btn primary">Re-Scan Masked Text for Potential Leaks</button>
-        <button id="btnExportAuditCsv" type="button" class="btn accent" disabled>Audit Log CSV Export (Pro)</button>
+        <button id="btnExportAuditCsv" type="button" class="btn-pro-lock" data-pro-feature="auditCsv">🔒 Audit Log CSV Export (Pro)</button>
       </div>
       <div id="auditStatus" class="status-box" hidden></div>
       <div id="auditLeakBox" class="status-box" hidden></div>
@@ -274,6 +302,25 @@
     <strong>Privacy Architecture & Important Disclaimer</strong><br>
     1. <strong>Zero-Network Technical Guarantee</strong>: Enforced by strict <code>Content-Security-Policy: connect-src 'none'</code>. Verify 0 requests / 0 bytes in browser DevTools Network tab (works offline in Airplane Mode).<br>2. <strong>Detection Assistance Only (Not 100% Automated Anonymization)</strong>: Automated regex and checksum rules assist detection but cannot guarantee catching context-dependent identifiers or every proper noun. <strong>Final visual review before sharing or uploading to AI remains the user's responsibility.</strong><br>3. <strong>PDF Physical-Burn Trade-Off</strong>: Burned output PDFs intentionally remove the text layer so redacted text cannot be copied or recovered; consequently, text search/selection is disabled in the exported file.
   </div>
+  <dialog id="proPreviewDialog" class="pro-dialog no-print" closedby="any" aria-labelledby="proDialogTitle">
+    <div class="pro-dialog-head">
+      <h1 id="proDialogTitle">MaskLocal Pro & Team — Feature Preview</h1>
+      <button id="btnCloseProX" type="button" aria-label="Close" style="background:rgba(255,255,255,0.16);color:#fff;border:1px solid rgba(255,255,255,0.35);padding:4px 10px;border-radius:6px;font-weight:700;">✕</button>
+    </div>
+    <div class="pro-dialog-body">
+      <div id="proDialogStat" class="pro-dialog-stat"></div>
+      <p id="proDialogDesc" style="margin:0 0 8px;"></p>
+      <pre id="proDialogSample" class="pro-dialog-sample"></pre>
+      <p id="proDialogBundleHint" style="margin:0; font-size:0.8rem; color:#475569;"></p>
+    </div>
+    <div class="pro-dialog-actions">
+      <a class="dlg-cta" href="https://mscassist.gumroad.com/l/masklocal" target="_blank" rel="noopener noreferrer">Get MaskLocal Pro ($29 Early-Bird) / Team Packs →</a>
+      <form method="dialog" style="margin:0;">
+        <button id="btnCloseProDlg" type="submit" value="close" autofocus>Continue Free Demo</button>
+      </form>
+    </div>
+  </dialog>
+  <footer class="demo-footer no-print" style="margin-top:16px;padding:12px 14px;text-align:center;font-size:0.82rem;color:#475569;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 12px;"><a href="https://github.com/mscsupport2026-lab/masklocal-demo" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;font-weight:700;text-decoration:none;">GitHub Repo</a><span>·</span><a href="https://mscassist.gumroad.com/l/masklocal" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;font-weight:700;text-decoration:none;">MaskLocal Pro / Team Packs (Gumroad)</a><span>·</span><a href="https://mscsupport2026-lab.github.io/?lang=en" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;font-weight:700;text-decoration:none;">MG Ventures Offline Tools Hub (16 Tools)</a></footer>
 </div>
 
 <script>
@@ -1223,6 +1270,13 @@ function buildAuditLogCsv(events, lang = "ja") {
         verification: `CSP_0B_LEAK_WARN_${leak.warningCount}`,
         note: LANG === "en" ? "Deterministic local pseudonymization" : "ローカル決定論的仮名化",
       });
+      if (!IS_PRO && typeof showPostRunProBar === "function") {
+        showPostRunProBar(
+          LANG === "en"
+            ? `✨ Masked ${res.totalReplacements} PII hits locally (0 bytes uploaded) — Unlock unlimited text length, multi-page PDF burning, AES-256-GCM encrypted maps & body-free Audit CSV in Pro ($29 Early-Bird) or Team Packs.`
+            : `✨ ${res.totalReplacements}箇所の機密情報をローカル仮名化しました（外部送信0バイト）— 文字数無制限・全ページPDF物理焼き切り・暗号化対応表・監査ログCSV・情シスA4仕様書PDFは Pro / 法人パック（買い切り）で解放されます。`
+        );
+      }
     }
   }
 
@@ -1376,6 +1430,13 @@ function buildAuditLogCsv(events, lang = "ja") {
     state.pdfBoxesByPage = {};
     await renderCurrentPdfPage();
     setStatus("pdfStatus", T.pdfLoaded(doc.numPages), "ok");
+    if (!IS_PRO && typeof showPostRunProBar === "function") {
+      showPostRunProBar(
+        LANG === "en"
+          ? `✨ Loaded ${doc.numPages}-page PDF locally (0 bytes uploaded) — Free Lite burns Page 1; unlock unlimited multi-page physical burning & Audit CSV in Pro ($29 Early-Bird).`
+          : `✨ PDF（全${doc.numPages}ページ）をローカル読込しました（外部送信0バイト）— 無料Liteは1頁目体験、全ページ一括の物理焼き切り＆監査ログCSVは Pro / 法人パックで解放されます。`
+      );
+    }
   }
 
   async function renderCurrentPdfPage() {
@@ -1846,6 +1907,101 @@ function buildAuditLogCsv(events, lang = "ja") {
 
   renderMappingSummary();
   renderAuditTable();
+
+  if (!IS_PRO) {
+    let proBarDismissed = false;
+    function showPostRunProBar(text) {
+      const bar = $("postRunProBar");
+      const msg = $("postRunProMsg");
+      if (!bar || !msg || proBarDismissed) return;
+      msg.innerHTML = "<strong>" + escapeHtml(text) + "</strong>";
+      bar.hidden = false;
+    }
+
+    const dlg = $("proPreviewDialog");
+    if (dlg) {
+      const PRO_INFO =
+        LANG === "en"
+          ? {
+              encMap: {
+                title: "AES-256-GCM Encrypted Mapping Export (Pro / Team)",
+                desc: "Save your pseudonym mapping table encrypted locally with PBKDF2 + AES-256-GCM so you can close your browser and re-hydrate AI replies days later without keeping plain PII on disk.",
+                sample: '{\n  "format": "MASKLOCAL_AES256GCM_V1",\n  "salt": "k9Q2...==", "iv": "7xP1...==",\n  "data": "9mA4... (AES-256-GCM ciphertext)"\n}',
+              },
+              auditCsv: {
+                title: "Body-Free IT Audit Log CSV (Pro / Team)",
+                desc: "Exports an OWASP-sanitized UTF-8 BOM CSV proving every redaction action (timestamp, mode, category counts, 0-byte PDF verification code) with ZERO raw PII or document body text.",
+                sample: "AuditID,Timestamp,Mode,Target,Categories,MaskedCount,Verification\nAUD-0001,2026-12-25 11:20:00,PDF_BURN,nda.pdf,PAGES:4 / BOXES:12,12,TEXT_LAYER_0B_META_0B_PASS",
+              },
+              overview: {
+                title: "MaskLocal Pro ($29 Early-Bird) & Team 5-Seat ($149) / Org ($279)",
+                desc: "Unlock unlimited text length, full multi-page PDF physical burning (0-byte text layer), AES-256-GCM encrypted maps, body-free Audit CSV, and the printable A4 IT Security Approval Sheet PDF.",
+                sample: "Individual Pro: $29 Early-Bird (Reg. $49) · $0/mo\nTeam 5-Seat: $149 · Org Unlimited: $279 (with A4 IT Security Spec PDF)",
+              },
+            }
+          : {
+              encMap: {
+                title: "AES-256-GCM 暗号化対応表の保存（Pro / 法人パック）",
+                desc: "仮名化トークンと実名の対応表をパスフレーズ（PBKDF2＋AES-256-GCM）で暗号化してローカル保存。別日や別タブでAIの回答を安全に1クリック実名復元できます。",
+                sample: '{\n  "format": "MASKLOCAL_AES256GCM_V1",\n  "salt": "k9Q2...==", "iv": "7xP1...==",\n  "data": "9mA4... (AES-256-GCM暗号文)"\n}',
+              },
+              auditCsv: {
+                title: "本文非含有・監査ログ CSV 出力（Pro / 法人パック）",
+                desc: "元の本文や個人情報を1文字も含まない処置証跡（日時・モード・カテゴリ別件数・テキスト層0B検証コード）をUTF-8 BOM・OWASP数式無害化済CSVで出力します。",
+                sample: "監査ID,日時,モード,対象,カテゴリ別件数,検証コード\nAUD-0001,2026-12-25 11:20:00,PDF物理焼き切り,nda.pdf,PAGES:4/BOXES:12,TEXT_LAYER_0B_META_0B_PASS",
+              },
+              overview: {
+                title: "マスクローカル Pro / 法人5席 / 社内無制限パック（買切・月額0円）",
+                desc: "文字数無制限・全ページPDF物理焼き切り（テキスト層0B）・AES-256-GCM暗号化対応表・本文非含有監査CSV・情シス稟議用A4セキュリティ仕様書PDFをすべて同梱しています。",
+                sample: "個人 Pro：先着5名 ¥1,980（通常 ¥4,980）\n法人 5席パック：¥19,800 ／ 社内無制限パック：¥29,800（情シスA4仕様書PDF付）",
+              },
+            };
+
+      function openProDialog(key) {
+        const info = PRO_INFO[key] || PRO_INFO.overview;
+        $("proDialogTitle").textContent = info.title;
+        const evCnt = state.auditEvents.length;
+        $("proDialogStat").textContent =
+          LANG === "en"
+            ? evCnt > 0
+              ? `Active session: ${evCnt} local privacy action(s) logged with 0 bytes uploaded.`
+              : "Try Sample Text or Sample PDF first to verify 0-byte offline accuracy."
+            : evCnt > 0
+              ? `現在セッションのローカル処置履歴：${evCnt}件（外部送信0バイト検証済）`
+              : "先に「サンプル契約文」や「サンプルPDF」でローカル動作をお試しいただけます。";
+        $("proDialogDesc").textContent = info.desc;
+        $("proDialogSample").textContent = info.sample;
+        $("proDialogBundleHint").textContent =
+          LANG === "en"
+            ? "CSP connect-src 'none' · Works in Airplane Mode · Also available in our AI Privacy & Contract Audit Suite at mscassist.gumroad.com."
+            : "※外部送信0バイト（CSP connect-src 'none'）・機内モード動作。差分ローカルとの法人セキュリティ2点セットもショップ内でご案内しています。";
+        if (typeof dlg.showModal === "function") dlg.showModal();
+      }
+
+      document.querySelectorAll(".btn-pro-lock").forEach((btn) => {
+        btn.addEventListener("click", () => openProDialog(btn.getAttribute("data-pro-feature") || "overview"));
+      });
+      if ($("btnCloseProX")) $("btnCloseProX").addEventListener("click", () => dlg.close("close"));
+      if ($("btnCloseProDlg")) $("btnCloseProDlg").addEventListener("click", () => { if (dlg.open) dlg.close("close"); });
+      dlg.addEventListener("close", () => { dlg.returnValue = ""; });
+
+      if (!("closedBy" in HTMLDialogElement.prototype)) {
+        const outside = (e) => {
+          const r = dlg.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        let pressedOutside = false;
+        dlg.addEventListener("pointerdown", (e) => { pressedOutside = outside(e); });
+        dlg.addEventListener("pointerup", (e) => { if (pressedOutside && outside(e)) dlg.close("backdrop"); });
+      }
+    }
+    if ($("btnDismissProBar")) {
+      $("btnDismissProBar").addEventListener("click", () => {
+        proBarDismissed = true;
+        if ($("postRunProBar")) $("postRunProBar").hidden = true;
+      });
+    }
+  }
 
 })();
 </script>
