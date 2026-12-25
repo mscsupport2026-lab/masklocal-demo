@@ -1971,10 +1971,10 @@ function buildAuditLogCsv(events, lang = "ja") {
               : "先に「サンプル契約文」や「サンプルPDF」でローカル動作をお試しいただけます。";
         $("proDialogDesc").textContent = info.desc;
         $("proDialogSample").textContent = info.sample;
-        $("proDialogBundleHint").textContent =
+        $("proDialogBundleHint").innerHTML =
           LANG === "en"
-            ? "CSP connect-src 'none' · Works in Airplane Mode · Also available in our AI Privacy & Contract Audit Suite at mscassist.gumroad.com."
-            : "※外部送信0バイト（CSP connect-src 'none'）・機内モード動作。差分ローカルとの法人セキュリティ2点セットもショップ内でご案内しています。";
+            ? 'CSP connect-src \'none\' · Works in Airplane Mode.<br>🎁 <strong>Bundle &amp; Save:</strong> <a href="https://mscassist.gumroad.com/l/privacy-contract-audit-suite" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;font-weight:700;">AI Privacy &amp; Contract Audit Suite (MaskLocal + DiffLocal · $39 / Team 5-Seat $179 / Org $329) →</a>'
+            : '※外部送信0バイト（CSP connect-src \'none\'）・機内モード動作。<br>🎁 <strong>お得な2点セット：</strong><a href="https://mg-ventures.booth.pm/items/9507246" target="_blank" rel="noopener noreferrer" style="color:#1d4ed8;font-weight:700;">法人・士業 AI匿名化＆契約書比較 2点セット（個人¥2,980 / 法人5席¥24,800 / 社内無制限¥39,800）を見る →</a>';
         if (typeof dlg.showModal === "function") dlg.showModal();
       }
 
